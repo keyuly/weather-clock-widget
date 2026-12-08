@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">天气时钟小组件</string>
+    <string name="widget_description">日期、时间、农历干支、天气空气、步数和音乐控制</string>
+    <string name="settings_title">天气时钟小组件</string>
+    <string name="status_hint">首次使用请依次完成下面的设置，然后把小组件添加到桌面。</string>
+    <string name="permission_notification_title">1. 音乐控制权限</string>
+    <string name="permission_notification_desc">打开“通知使用权”，允许本应用读取媒体会话，才能控制当前播放器。</string>
+    <string name="open_notification_access">打开通知使用权</string>
+    <string name="permission_sensor_title">2. 运动与健身权限</string>
+    <string name="permission_sensor_desc">允许“运动与健身”，小组件才能读取系统计步传感器。</string>
+    <string name="grant_permissions">授予权限</string>
+    <string name="permission_location_title">3. 位置权限（可选）</string>
+    <string name="permission_location_desc">允许位置信息可以自动使用当前位置获取天气；也可以手动指定城市。</string>
+    <string name="city_label">城市 / 坐标</string>
+    <string name="city_hint">输入城市名，例如：北京</string>
+    <string name="search_city">搜索城市</string>
+    <string name="use_my_location">使用当前位置</string>
+    <string name="goal_label">每日步数目标</string>
+    <string name="goal_hint">12000</string>
+    <string name="save_settings">保存设置</string>
+    <string name="start_step_service">开启计步后台服务</string>
+    <string name="stop_step_service">关闭计步后台服务</string>
+    <string name="refresh_widget">立即刷新小组件</string>
+    <string name="current_status">当前状态</string>
+    <string name="tips_title">小米 / HyperOS 使用提示</string>
+    <string name="tips_content">1. 桌面空白处长按 → 小组件 → 找到“天气时钟小组件”添加到桌面。\n2. 系统设置 → 应用设置 → 应用管理 → 本应用 → 省电策略 → 选择“无限制”，并允许自启动、关联启动。\n3. 通知使用权需在系统设置中手动打开，控制音乐才能生效。\n4. 天气数据每 15 分钟更新一次，时间每分钟更新一次。</string>
+</resources>
