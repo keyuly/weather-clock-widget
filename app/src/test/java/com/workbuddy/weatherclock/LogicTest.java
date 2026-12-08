@@ -1,0 +1,56 @@
+package com.workbuddy.weatherclock;
+
+import com.workbuddy.weatherclock.util.LunarUtil;
+import com.workbuddy.weatherclock.util.WeatherCode;
+
+import org.junit.Before;
+import org.junit.Test;
+
+import java.util.Calendar;
+import java.util.Date;
+import java.util.TimeZone;
+
+import static org.junit.Assert.assertEquals;
+
+public class LogicTest {
+
+    @Before
+    public void setUp() {
+        TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"));
+    }
+
+    private static Date referenceDate(int hour, int minute) {
+        Calendar cal = Calendar.getInstance();
+        cal.set(2026, Calendar.DECEMBER, 28, hour, minute, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        return cal.getTime();
+    }
+
+    @Test
+    public void lunarGanZhiLineMatchesReferenceAlgorithm() {
+        assertEquals("丙午马年 庚子月 丙子日\n冬月二十", LunarUtil.INSTANCE.ganZhiLine(referenceDate(12, 0)));
+    }
+
+    @Test
+    public void dateAndTimeLines() {
+        assertEquals("2026年12月28日 周一", LunarUtil.INSTANCE.dateLine(referenceDate(23, 58)));
+        assertEquals("23:58", LunarUtil.INSTANCE.timeLine(referenceDate(23, 58)));
+    }
+
+    @Test
+    public void weatherCodeMapping() {
+        assertEquals("晴", WeatherCode.INSTANCE.describe(0, true).getLabel());
+        assertEquals("clear_night", WeatherCode.INSTANCE.describe(0, false).getIconKey());
+        assertEquals("局部多云", WeatherCode.INSTANCE.describe(2, true).getLabel());
+        assertEquals("雷阵雨", WeatherCode.INSTANCE.describe(95, true).getLabel());
+        assertEquals("中雪", WeatherCode.INSTANCE.describe(73, false).getLabel());
+    }
+
+    @Test
+    public void aqiLabels() {
+        assertEquals("空气优", WeatherCode.INSTANCE.aqiLabel(35));
+        assertEquals("空气良", WeatherCode.INSTANCE.aqiLabel(80));
+        assertEquals("轻度污染", WeatherCode.INSTANCE.aqiLabel(120));
+        assertEquals("空气未知", WeatherCode.INSTANCE.aqiLabel(null));
+    }
+}

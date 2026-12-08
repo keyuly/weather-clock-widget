@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天气时钟小组件 · 下载</title>
+<style>
+  :root { color-scheme: light; --green:#00C853; --ink:#111; --muted:#555; --line:#e6e6e6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#f6f8f7; color:var(--ink); }
+  .wrap { max-width:880px; margin:0 auto; padding:32px 20px 60px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:28px; box-shadow:0 8px 30px rgba(0,0,0,.05); }
+  h1 { margin:0 0 6px; font-size:30px; }
+  .sub { color:var(--muted); margin:0 0 24px; line-height:1.7; }
+  .download { display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:999px; background:var(--green); color:#fff; text-decoration:none; font-weight:700; font-size:17px; }
+  .download:hover { filter:brightness(.95); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:26px 0; }
+  .item { border:1px solid var(--line); border-radius:14px; padding:16px; background:#fbfdfc; }
+  .item b { color:var(--green); }
+  .steps { line-height:1.9; color:var(--muted); }
+  .steps strong { color:var(--ink); }
+  code { background:#eef3f0; padding:2px 6px; border-radius:5px; }
+  .foot { margin-top:24px; font-size:13px; color:#888; line-height:1.7; }
+  a { color:#16833c; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>天气时钟小组件</h1>
+    <p class="sub">为小米 / Redmi（HyperOS）打造的 4×2 桌面组件：日期时间、农历干支、天气空气、今日步数与播放器控制，一屏搞定。</p>
+
+    <a class="download" href="https://github.com/keyuly/weather-clock-widget/releases/latest/download/weather-clock-widget-v1.0.4.apk">下载 APK（v1.0.4）</a>
+    <p class="foot">v1.0.4：修复左下角干支纪日、农历日期与目标达成率文字被裁切的问题。<br>SHA-256：<code>fd266a7c63f2c382047f65ac8fca4b34152e4bc4f4d0bda7b4b59a448da21442</code></p>
+
+    <div class="grid">
+      <div class="item"><b>日期时间</b><br>公历、星期、农历、年月日干支</div>
+      <div class="item"><b>天气空气</b><br>实时天气、气温、US AQI 等级</div>
+      <div class="item"><b>运动步数</b><br>今日步数、目标与达成率</div>
+      <div class="item"><b>音乐控制</b><br>上一曲 / 播放暂停 / 下一曲</div>
+    </div>
+
+    <div class="steps">
+      <strong>安装要点</strong><br>
+      1. 下载 APK 并允许安装未知来源应用。<br>
+      2. 打开应用，授予位置、运动与健身权限，并开启<b>通知使用权</b>（音乐控制必需）。<br>
+      3. 开启计步服务，搜索城市或选择当前位置。<br>
+      4. 在应用首页点「<b>一键添加到桌面</b>」，确认系统提示；若不支持，点「查看手动添加步骤」。手动路径：桌面长按或双指捏合 → 小组件 → 找到「天气时钟小组件」，找不到时点「更多 / 其他」。<br>
+      5. 系统设置中把本应用的省电策略改为<b>无限制</b>，并允许自启动。
+    </div>
+
+    <p class="foot">
+      包名：<code>com.workbuddy.weatherclock</code> · 适用于 Android 8.0+，已在 HyperOS 4 / Android 17 目标环境构建。<br>
+      源码与完整文档：<a href="https://github.com/keyuly/weather-clock-widget">GitHub</a> ·
+      天气数据来自 Open-Meteo，农历算法来自 lunar-java。应用无广告、无统计、不上传个人数据。
+    </p>
+  </div>
+</div>
+</body>
+</html>
