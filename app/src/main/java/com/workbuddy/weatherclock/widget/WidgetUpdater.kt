@@ -1,0 +1,65 @@
+package com.workbuddy.weatherclock.widget
+
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.widget.RemoteViews
+import com.workbuddy.weatherclock.R
+import com.workbuddy.weatherclock.data.LocationNameResolver
+import com.workbuddy.weatherclock.data.Prefs
+import com.workbuddy.weatherclock.data.StepStore
+import com.workbuddy.weatherclock.util.LunarUtil
+import com.workbuddy.weatherclock.util.StepsUtil
+import com.workbuddy.weatherclock.util.WeatherCode
+import java.util.Date
+
+object WidgetUpdater {
+
+    fun updateAll(ctx: Context) {
+        val manager = AppWidgetManager.getInstance(ctx)
+        val ids = manager.getAppWidgetIds(ComponentName(ctx, WeatherClockWidget::class.java))
+        if (ids.isEmpty()) return
+        val views = buildViews(ctx)
+        manager.updateAppWidget(ids, views)
+    }
+
+    fun buildViews(ctx: Context): RemoteViews {
+        val views = RemoteViews(ctx.packageName, R.layout.widget)
+        val now = Date()
+
+        views.setTextViewText(R.id.tv_date, LunarUtil.dateLine(now))
+        views.setTextViewText(R.id.tv_time, LunarUtil.timeLine(now))
+        val lunarLines = LunarUtil.ganZhiLine(now).split("\n", limit = 2)
+        views.setTextViewText(R.id.tv_lunar, lunarLines.getOrNull(0).orEmpty())
+        views.setTextViewText(R.id.tv_lunar_day, lunarLines.getOrNull(1).orEmpty())
+
+        views.setTextViewText(R.id.tv_city, LocationNameResolver.displayCity(ctx))
+        views.setTextViewText(R.id.tv_weather, Prefs.getWeatherLine(ctx))
+        views.setTextViewText(R.id.tv_temp, Prefs.getTempText(ctx))
+        views.setImageViewResource(R.id.iv_weather, WeatherCode.iconRes(Prefs.getWeatherIcon(ctx)))
+
+        val steps = StepStore.steps(ctx)
+        val goal = Prefs.getGoal(ctx)
+        val percent = if (goal > 0) steps * 100 / goal else 0
+        val stepsColorRes = if (StepsUtil.isAchieved(steps, goal)) R.color.steps_green else R.color.steps_pending
+        views.setTextColor(R.id.tv_steps, ctx.resources.getColor(stepsColorRes, null))
+        views.setTextViewText(R.id.tv_goal, "目标${goal}步，已达标${percent}%")
+        views.setTextViewText(R.id.tv_steps, steps.toString())
+
+        val playing = Prefs.isPlaying(ctx)
+        views.setImageViewResource(R.id.btn_play, if (playing) R.drawable.ic_pause else R.drawable.ic_play)
+
+        views.setOnClickPendingIntent(R.id.btn_prev, actionIntent(ctx, WeatherClockWidget.ACTION_PREV))
+        views.setOnClickPendingIntent(R.id.btn_play, actionIntent(ctx, WeatherClockWidget.ACTION_PLAY))
+        views.setOnClickPendingIntent(R.id.btn_next, actionIntent(ctx, WeatherClockWidget.ACTION_NEXT))
+        return views
+    }
+
+    private fun actionIntent(ctx: Context, action: String): PendingIntent {
+        val intent = Intent(ctx, WeatherClockWidget::class.java).apply { this.action = action }
+        val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        return PendingIntent.getBroadcast(ctx, action.hashCode(), intent, flags)
+    }
+}
