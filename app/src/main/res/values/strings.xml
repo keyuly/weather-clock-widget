@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">齐家家天气时钟</string>
+    <string name="widget_name">齐家家天气时钟</string>
+    <string name="widget_description">日期、时间、农历干支、天气空气、步数和五个媒体控制按钮；点时间/日期/天气可打开系统时钟、系统日历、系统天气</string>
+    <string name="settings_title">齐家家天气时钟</string>
+    <string name="status_hint">首次启动会自动申请所需权限，完成后把小组件添加到桌面即可。</string>
+    <string name="add_widget">一键添加到桌面（推荐）</string>
+    <string name="add_widget_manual">查看手动添加步骤</string>
+    <string name="add_widget_guide_title">如何把小组件放到桌面</string>
+    <string name="add_widget_guide_intro">如果系统没有弹出添加确认，可以使用下面的方法。</string>
+    <string name="add_widget_guide_steps">方法一：点「一键添加到桌面」，按系统提示确认位置。\n\n方法二：按 Home 键回到桌面 → 双指捏合屏幕或长按空白处 → 「添加小部件 / 小组件 / 窗口小工具」→ 找到「齐家家天气时钟」→ 点「添加到桌面」或长按拖到桌面。\n\n小米 / HyperOS 特别注意：标准安卓小组件通常收在「支持小部件应用」底部的「安卓小部件」分类里，不在首页的小米小部件列表中，请下拉到底部或点「安卓小部件」再找。部分版本入口为桌面编辑模式 →「添加小部件」→「全部」/「更多」/「其他」。\n\n如果列表里始终没有：确认已安装完成、重启手机后打开一次本应用再试。\n\n小组件为 4×2，拖到桌面后可拖动边角调整大小。</string>
+    <string name="widget_pin_requested">正在向桌面发起添加请求…</string>
+    <string name="widget_pin_success">已添加到桌面</string>
+    <string name="widget_pin_failed">当前桌面不支持一键添加，已为你打开小组件列表或查看下方步骤。</string>
+    <string name="widget_pin_no_response">桌面没有响应一键添加请求，已为你打开小组件列表；若未出现，请按下面步骤手动添加。</string>
+    <string name="widget_picker_unavailable">当前系统没有可直接打开的小组件列表，请按步骤回到桌面手动添加。</string>
+    <string name="open_widget_picker">打开小组件列表</string>
+    <string name="go_home">回到桌面</string>
+
+    <string name="setup_title">首次使用设置</string>
+    <string name="setup_intro">接下来会自动申请以下权限，请按系统提示逐项允许：\n\n· 通知（Android 13+）\n· 运动与健身（读取步数）\n· 位置信息（获取当地天气）\n· 通知使用权（控制音乐播放）\n· 忽略电池优化（保持每分钟刷新）\n· 自启动 / 后台运行（小米等机型）\n\n每项都会直接打开对应设置页，无需自己去设置里翻找。</string>
+    <string name="setup_start">开始自动设置</string>
+    <string name="setup_later">稍后自己设置</string>
+    <string name="setup_done_title">设置完成</string>
+    <string name="setup_done_body">计步服务已自动开启。现在把小组件放到桌面即可使用。\n\n若某些权限刚才没有允许，可随时点首页的「一键补全所有权限」重新检查。</string>
+    <string name="setup_add_widget">现在添加小组件</string>
+
+    <string name="permission_notification_title">1. 音乐控制权限</string>
+    <string name="permission_notification_desc">打开「通知使用权」，允许本应用读取媒体会话，才能控制当前播放器。</string>
+    <string name="open_notification_access">打开通知使用权</string>
+    <string name="permission_sensor_title">2. 运动与健身权限</string>
+    <string name="permission_sensor_desc">允许「运动与健身」，小组件才能读取系统计步传感器。</string>
+    <string name="grant_permissions">一键补全所有权限</string>
+    <string name="permission_location_title">3. 位置权限（可选）</string>
+    <string name="permission_location_desc">允许位置信息可以自动使用当前位置获取天气；也可以手动指定城市。</string>
+    <string name="city_label">城市 / 坐标</string>
+    <string name="city_hint">输入城市名，例如：北京</string>
+    <string name="search_city">搜索城市</string>
+    <string name="use_my_location">使用当前位置</string>
+    <string name="goal_label">每日步数目标</string>
+    <string name="goal_hint">12000</string>
+    <string name="save_settings">保存设置</string>
+    <string name="start_step_service">开启计步后台服务</string>
+    <string name="stop_step_service">关闭计步后台服务</string>
+    <string name="refresh_widget">立即刷新小组件</string>
+    <string name="current_status">当前状态</string>
+    <string name="tips_title">小米 / HyperOS 使用提示</string>
+    <string name="tips_content">1. 点页面顶部「一键添加到桌面」；若没反应，应用会自动打开系统小组件列表或给出图文步骤。也可在桌面空白处长按 / 双指捏合 →「添加小部件」→ 下拉到底部「安卓小部件」→ 找到「齐家家天气时钟」。\n2. 系统设置 → 应用设置 → 应用管理 → 本应用 → 省电策略 → 选择「无限制」，并允许自启动、关联启动。\n3. 控制音乐需要「通知使用权」，首次启动向导会直接打开对应开关页。\n4. 天气数据每 15 分钟更新一次，时间每分钟更新一次。</string>
+</resources>
